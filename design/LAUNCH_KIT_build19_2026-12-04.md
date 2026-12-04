@@ -1,6 +1,6 @@
 # Build 19 soft launch kit (DRAFT, 2026-12-04)
 
-One message set for every channel: the website, the Play and App Store listings, the store screenshots and Instagram. Words come from here; Design owns how they look. Nothing in this file is approved yet: the founders review the words, Design reviews the look.
+One message set for every channel: the website, the Play and App Store listings, the store screenshots, Instagram Reels and YouTube Shorts. Every channel says the same promise, the same three pillars and the same six captions, in the same words. Words come from here; Design owns how they look. Nothing in this file is approved yet: the founders review the words, Design reviews the look.
 
 Copy rules for everything below: no dashes, American English, no medical claims, captions 10 words or fewer, classical sources cited where a teaching is stated.
 
@@ -10,7 +10,7 @@ Copy rules for everything below: no dashes, American English, no medical claims,
 - **Answer:** Ollie walks with you, one small habit at a time.
 - **Action:** Get the app.
 
-Where it appears: site hero and nav button, Play short description, first store screenshot, the closing card of every reel.
+Where it appears: site hero and nav button, Play short description, first store screenshot, the closing card of every Reel and Short.
 
 ## 2. Three pillars
 
@@ -22,7 +22,7 @@ Where it appears: site hero and nav button, Play short description, first store 
 
 ## 3. Six screens, one caption each
 
-The same six screens and captions on the website gallery, the store screenshots and the reel covers, in this order.
+The same six screens and captions on the website gallery, the store screenshots and the Reel and Short covers, in this order.
 
 | # | Screen | Caption |
 |---|---|---|
@@ -43,11 +43,12 @@ The same six screens and captions on the website gallery, the store screenshots 
 | olliewise.com/learn | Six short reads, each with an "In the app" box and its source |
 | Google Play | Listing draft in the app repo, docs/business-legal/OllieWise_GooglePlay_Listing_2026-12-04.md |
 | App Store | Same six screenshots; Apple needs a 6.9 inch reshoot at 1320 by 2868 |
-| Instagram | Reels below, one per Learn topic, each ending on the promise and the Learn link |
+| Instagram Reels | The six videos below, each ending on the promise and the Learn link |
+| YouTube Shorts | The same six videos, same words, same closing card; the Learn link goes in the description |
 
-## 5. Instagram reels, one per Learn topic
+## 5. Short videos, one per Learn topic (Instagram Reels and YouTube Shorts)
 
-Each reel: about 15 seconds, three beats (a hook, one idea, the app), closing card with the promise and "Learn more at olliewise.com/learn". The text on screen is below; the voice can say the same.
+One video, posted to both. Each video: about 15 seconds, three beats (a hook, one idea, the app), closing card with the promise and "Learn more at olliewise.com/learn". The text on screen is below; the voice can say the same.
 
 1. **Ayurveda**
    - Hook: Ayurveda starts with keeping you well.
@@ -74,7 +75,7 @@ Each reel: about 15 seconds, three beats (a hook, one idea, the app), closing ca
    - Idea: Gently, over a week, never in a day.
    - App: Habits turn with the season where you live.
 
-Needed before posting: the Instagram handle (not on the site yet), and a link in bio pointing to olliewise.com/learn.
+Needed before posting: the Instagram handle and the YouTube channel name (neither is on the site yet), a link in the Instagram bio and in each Short's description pointing to olliewise.com/learn, and icons for both in the site footer.
 
 ## 6. Brief for Design
 
@@ -82,7 +83,7 @@ Please own the look of these, and tell us what to change in the words if the lay
 
 1. **Store screenshot frame.** Six screens with the captions above, warm canvas (#FAF6EF) and Deep Bark ink, the caption above the phone. Two sizes: Play phone, and Apple 6.9 inch. Raw captures are in the app repo, docs/marketing/screenshots-build19/raw.
 2. **Website.** Review the new "Inside the app" gallery (phone frame: 30px radius, 7px ink border) and the Learn cards and page on this branch. They borrow the site's tokens but were not designed by you.
-3. **Reel template.** A 9 by 16 frame for the six reels: hook card, idea card, app screen card, closing card with Ollie, the promise and the Learn link. Ollie art only where Ollie speaks.
+3. **Short video template.** One 9 by 16 template that works on both Instagram Reels and YouTube Shorts (keep words clear of each app's buttons): hook card, idea card, app screen card, closing card with Ollie, the promise and the Learn link. Ollie art only where Ollie speaks.
 4. **Night shot.** Screen 6 is the night palette; check it sits well next to the five day shots.
 
 ## 7. Open items
@@ -90,5 +91,5 @@ Please own the look of these, and tell us what to change in the words if the lay
 - Founders: approve the six captions and the Learn articles.
 - Founder: verify the Learn citations (chapter level today: Caraka Sū 30, Vi 6; Aṣṭāṅga Hṛdayam Sū 1, 2, 3, 13).
 - Founders: the site's "Reviewed with Ayurvedic practitioners" line. Keep only if it is true today.
-- The Instagram handle.
+- The Instagram handle and the YouTube channel name.
 - The welcome emails in worker.js still say "invite". They read fine for open testing, so they are left as they are.
