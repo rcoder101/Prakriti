@@ -357,6 +357,26 @@
   .patterns.helps .pattern h3 { margin-bottom: 6px; }
   .beta-next { margin-top: 22px; }
   .beta-next p { color: var(--ink); margin-bottom: 14px; }
+
+  /* Questions */
+  .faq { display: grid; gap: 12px; max-width: 46em; }
+  .faq details {
+    background: #fff; border-radius: 20px; padding: 0 24px;
+    box-shadow: 0 4px 24px rgba(58, 46, 40, 0.05);
+  }
+  .faq summary {
+    cursor: pointer; list-style: none; padding: 20px 28px 20px 0; position: relative;
+    font-weight: 600; color: var(--ink);
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    color: var(--cta); font-size: 1.4rem; font-weight: 400;
+  }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq summary:focus-visible { outline: 2px solid var(--sage); outline-offset: 4px; border-radius: 8px; }
+  .faq details p { color: var(--ink); padding-bottom: 20px; text-wrap: pretty; }
+  .faq a { color: var(--cta); font-weight: 600; text-decoration: none; }
 </style>
 </head>
 <body>
@@ -538,9 +558,9 @@
   <div class="wrap">
     <h2>Why OllieWise</h2>
     <p class="about-why">You want to sleep through the night, enjoy your meals without discomfort,
-    and feel calm through your day. Ayurveda has guided people toward exactly this for
-    thousands of years. OllieWise brings that wisdom to you, one small habit at a time,
-    made for how you are.</p>
+    and feel calm through your day. Ayurveda has long studied how the timing of your day
+    shapes all three, and why it differs from one person to the next. OllieWise brings
+    that to you, one small habit at a time, made for how you are.</p>
 
     <div class="about-story">
       <!-- Daytime Ollie, eyes open. To change the pose, change the src below. -->
@@ -575,6 +595,52 @@
       <a class="learn-card" href="/learn#agni"><h3>Your digestive fire</h3><p class="term">agni and ama</p><p>Why Ayurveda looks at digestion first.</p><span class="more">Read more</span></a>
       <a class="learn-card" href="/learn#gunas"><h3>Your mind</h3><p class="term">sattva, rajas, tamas</p><p>Three qualities of mind, and how to tell which one is leading.</p><span class="more">Read more</span></a>
       <a class="learn-card" href="/learn#seasons"><h3>The seasons</h3><p class="term">ritucharya</p><p>Why your routine turns with the year, gently, over a week.</p><span class="more">Read more</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="questions">
+  <div class="wrap">
+    <p class="kicker">Questions</p>
+    <h2>Fair questions, plain answers</h2>
+    <p class="section-lead">What people ask us most, especially if they are new to Ayurveda.</p>
+    <div class="faq">
+      <details>
+        <summary>Why Ayurveda?</summary>
+        <p>Because it is a tradition built around two things: daily timing, and the fact that people differ. Most wellness advice gives everyone the same list. Ayurveda has spent two thousand years on when to wake, eat and rest, and why that changes from person to person. We use it for that, not for remedies.</p>
+      </details>
+      <details>
+        <summary>Is there science behind it?</summary>
+        <p>For many Ayurvedic claims, especially herbal remedies, the evidence is thin, and we say so. The habits in OllieWise are different: a steady wake time, morning daylight, a lighter and earlier dinner, a wind down before bed, slow breathing. Most will be familiar from everyday sleep and health advice. Ayurveda gives us the order and the fit.</p>
+      </details>
+      <details>
+        <summary>Do I have to believe in doshas, or be spiritual?</summary>
+        <p>No. There is nothing to believe and nothing religious. Think of the doshas as a vocabulary: some people run warm and focused, some light and restless, some steady and slow. Ollie uses those patterns to choose where to start, and your own check ins decide what stays.</p>
+      </details>
+      <details>
+        <summary>How is this different from other habit apps?</summary>
+        <p>It starts from how you are made, not from one list for everyone. It gives you one habit at a time, and offers the next only when the last has settled, about three weeks. And it pays attention to timing: your morning, your main meal and your evening.</p>
+      </details>
+      <details>
+        <summary>Is OllieWise based on AI?</summary>
+        <p>Yes, it is Ayurvedic Intelligence! Seriously though, there is no AI guessing about you. Ollie follows clear rules drawn from the classical texts, so we can always explain why you got a habit. Your answers are not fed into a model.</p>
+      </details>
+      <details>
+        <summary>Does it replace my doctor?</summary>
+        <p>No. The classical texts give Ayurveda two aims, in this order: keep a healthy person healthy, and ease the troubles of someone who is unwell. OllieWise lives entirely in the first. If you are pregnant, in treatment or managing a condition, check any change to how you eat with your care team first.</p>
+      </details>
+      <details>
+        <summary>Do you sell herbs or supplements?</summary>
+        <p>No. OllieWise sells no herbs and no supplements, and recommends none. It is daily routine and breathing only.</p>
+      </details>
+      <details>
+        <summary>What happens to my data?</summary>
+        <p>Your answers stay yours. No ads, no selling of data, and you can delete your account and everything in it from inside the app. The details are in our <a href="/privacy">privacy policy</a>.</p>
+      </details>
+      <details>
+        <summary>What does it cost?</summary>
+        <p>OllieWise is free on iPhone and Android during the beta.</p>
+      </details>
     </div>
   </div>
 </section>
