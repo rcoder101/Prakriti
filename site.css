@@ -248,22 +248,35 @@ section.alt .step { background: var(--canvas); }
 .patterns-close { margin-top: 32px; font-size: 1.15rem; font-weight: 500; color: var(--ink); }
 .pattern .trad em { color: var(--ink); font-style: normal; font-weight: 700; }
 
-/* About */
-.about-why { color: var(--ink); font-size: 1.15rem; line-height: 1.6; max-width: 36em; margin-bottom: 48px; text-wrap: pretty; }
-.about h3 { font-size: 1.25rem; margin-bottom: 10px; }
-.about-story {
+/* About: Ollie asks the opening question, the answer follows in short paragraphs */
+.about-intro {
   display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 48px;
   align-items: center; margin-bottom: 56px;
 }
 .about-ollie {
   background: var(--canvas); border-radius: 20px; padding: 28px;
-  box-shadow: 0 4px 24px rgba(58, 46, 40, 0.05); text-align: center; line-height: 0;
+  box-shadow: 0 4px 24px rgba(58, 46, 40, 0.05); text-align: center;
 }
+.about-ollie .speech {
+  position: relative; display: inline-block; background: var(--warm);
+  border-radius: 16px; padding: 12px 18px; font-size: 1.05rem; line-height: 1.45;
+  color: var(--ink); margin-bottom: 18px; max-width: 17em; text-wrap: balance;
+}
+.about-ollie .speech::after {
+  content: ''; position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%);
+  border-left: 9px solid transparent; border-right: 9px solid transparent;
+  border-top: 9px solid var(--warm);
+}
+.about-why p, .about-story p {
+  color: var(--ink); font-size: 1.15rem; line-height: 1.6; max-width: 32em; text-wrap: pretty;
+}
+.about-why p + p, .about-story p + p { margin-top: 14px; }
+.about h3 { font-size: 1.25rem; margin-bottom: 12px; }
+.about-story { max-width: 36em; margin-bottom: 56px; }
 .about-stage { position: relative; display: inline-block; width: 100%; max-width: 190px; line-height: 0; }
 .about-stage img { width: 100%; height: auto; }
 .about-stage .eyelid { display: block; }
 .about-stage.blink .eyelid { transform: scaleY(1); }
-.about-story p { color: var(--ink); max-width: 32em; text-wrap: pretty; }
 .about h3.trust-title { margin-bottom: 18px; }
 .trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .trust-item {
@@ -324,8 +337,8 @@ footer a:hover { color: var(--cta-pressed); }
   .gallery figcaption { font-size: 0.9rem; }
   .how-grid { grid-template-columns: 1fr; gap: 32px; }
   .app-shot { order: -1; }
-  .about-story { grid-template-columns: 1fr; gap: 24px; margin-bottom: 48px; }
-  .about-ollie { max-width: 300px; width: 100%; margin: 0 auto; padding: 20px; }
+  .about-intro { grid-template-columns: 1fr; gap: 28px; margin-bottom: 44px; }
+  .about-ollie { max-width: 320px; width: 100%; margin: 0 auto; padding: 20px; }
   .about-stage { max-width: 150px; }
   section { padding: 48px 0; }
   /* News signup on a phone: the email box takes the full width, button under it */
