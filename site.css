@@ -353,7 +353,9 @@ footer a:hover { color: var(--cta-pressed); }
   .email-row { flex-direction: column; align-items: stretch; }
 }
 .trust-band { padding-top: 56px; padding-bottom: 56px; }
-.trust-band h2.trust-title { font-size: 1.35rem; margin-bottom: 18px; }
+/* At the section heading size, like "Three simple steps to get started"
+   (Design, 2026-12-08). */
+.trust-band h2.trust-title { margin-bottom: 18px; }
 .patterns.helps .pattern h3 { margin-bottom: 6px; }
 
 /* Questions */
@@ -396,8 +398,12 @@ nav { flex-wrap: wrap; gap: 6px 16px; }
 .page-body { padding-top: 40px; }
 
 /* Home: three steps, each with its own app screen */
-#how .steps.steps-shots { grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: start; }
+#how .steps.steps-shots { grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: stretch; }
 .step-col .shot { max-width: 230px; margin: 0 auto 24px; }
+/* The three step cards share one height, whatever the length of their
+   text (Design, 2026-12-08). */
+.steps-shots .step-col { display: flex; flex-direction: column; }
+.steps-shots .step-col .step { flex: 1; }
 .more-link { text-align: center; margin-top: 36px; }
 .more-link a, a.more-link-inline { color: var(--cta); font-weight: 600; text-decoration: none; }
 .more-link a:hover { color: var(--cta-pressed); }
