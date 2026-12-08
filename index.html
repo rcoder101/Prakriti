@@ -191,21 +191,6 @@
         <a class="badge-apple" href="https://apps.apple.com/app/id__APP_STORE_ID__"><img src="badges/app-store-badge.svg" width="144" height="48" alt="Download on the App Store"></a>
         <a class="badge-google" href="https://play.google.com/store/apps/details?id=com.olliewise.app"><img src="badges/google-play-badge.png" width="186" height="72" alt="Get it on Google Play"></a>
       </div>
-      <!-- News only: a few emails a year for big moments, never a newsletter.
-           Posts to /api/news, which marks the address for news (worker.js). -->
-      <form class="news-form" id="news-form" action="/api/news" method="post">
-        <p class="news-ask" id="news-ask">Want to hear when there is news from Ollie?</p>
-        <div class="email-row">
-          <input type="email" name="email" id="news-email" placeholder="you@example.com"
-                 required aria-label="Email address" autocomplete="email" inputmode="email"
-                 autocapitalize="off" autocorrect="off" spellcheck="false">
-          <!-- Honeypot: hidden from humans, irresistible to bots -->
-          <input type="text" name="nickname" tabindex="-1" autocomplete="off"
-                 style="position:absolute; left:-9999px;" aria-hidden="true">
-          <button class="btn btn-quiet" type="submit">Keep me posted</button>
-        </div>
-        <p class="form-note" id="news-note">Big news only, a few times a year. Leave any time.</p>
-      </form>
       <p class="more-link"><a href="/questions">Fair questions, plain answers</a></p>
     </div>
   </div>
@@ -233,35 +218,6 @@
   </div>
 </footer>
 
-<script>
-  // News signup: submit via fetch and thank inline instead of leaving the page.
-  (function () {
-    var form = document.getElementById('news-form');
-    if (!form || !window.fetch) return;
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var note = document.getElementById('news-note');
-      var button = form.querySelector('button');
-      button.disabled = true;
-      fetch(form.action, { method: 'POST', body: new FormData(form) })
-        .then(function (r) { return r.json().then(function (b) { return { ok: r.ok && b.ok }; }); })
-        .then(function (res) {
-          if (res.ok) {
-            form.querySelector('.email-row').hidden = true;
-            document.getElementById('news-ask').textContent = "You're on the list.";
-            note.textContent = 'Ollie will write when there is big news.';
-          } else {
-            note.textContent = 'That email did not look right. Try again?';
-            button.disabled = false;
-          }
-        })
-        .catch(function () {
-          note.textContent = 'Something went wrong. Try again in a moment?';
-          button.disabled = false;
-        });
-    });
-  })();
-</script>
 <script>
   // Ollie greets by time of day, echoing the in-app dinacharya voice.
   (function () {

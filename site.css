@@ -311,19 +311,6 @@ section.alt .step { background: var(--canvas); }
 .store-row a { display: block; line-height: 0; text-decoration: none; }
 .store-row .badge-apple { margin: 12px; }
 .store-row img { display: block; height: auto; }
-/* News signup under the badges: quieter than the badges on purpose */
-.news-form { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--warm-border); }
-.waitlist-box p.news-ask { color: var(--ink); margin-bottom: 14px; }
-.email-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-.email-row[hidden] { display: none; }
-.news-form input[type="email"] {
-  padding: 12px 18px; border-radius: 999px; border: 1.5px solid var(--warm-border);
-  font-size: 1rem; font-family: inherit; min-width: 280px; background: #fff;
-  color: var(--ink);
-}
-.news-form input[type="email"]:focus { outline: 2px solid var(--sage); border-color: var(--sage); }
-.waitlist-box p.form-note { font-size: 0.8rem; color: var(--ink-soft); margin: 14px 0 0; }
-
 /* Footer */
 footer { padding: 48px 0 40px; font-size: 0.85rem; color: var(--ink-soft); }
 footer .disclaimer {
@@ -348,9 +335,6 @@ footer a:hover { color: var(--cta-pressed); }
   .about-ollie { max-width: 320px; width: 100%; margin: 0 auto; padding: 20px; }
   .about-stage { max-width: 150px; }
   section { padding: 48px 0; }
-  /* News signup on a phone: the email box takes the full width, button under it */
-  .news-form input[type="email"] { min-width: 0; width: 100%; }
-  .email-row { flex-direction: column; align-items: stretch; }
 }
 .trust-band { padding-top: 56px; padding-bottom: 56px; }
 /* At the section heading size, like "Three simple steps to get started"
