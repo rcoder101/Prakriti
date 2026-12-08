@@ -20,9 +20,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css?v=1">
 <script>
-  // Old links to sections that now have pages of their own (2026-12-08).
+  // Old links to sections that moved or went (2026-12-08). The screenshot
+  // gallery and Where Ollie starts with you were dropped with the Tour page.
   (function () {
-    var moved = { '#inside': '/tour', '#helps': '/tour', '#questions': '/questions',
+    var moved = { '#inside': '/#how', '#helps': '/#how', '#questions': '/questions',
                   '#about': '/about', '#learn': '/learn' };
     var to = moved[location.hash];
     if (to) location.replace(to);
@@ -34,7 +35,7 @@
 <div class="wrap">
   <nav aria-label="Main">
     <a class="wordmark" href="/">Ollie<span>Wise</span></a>
-    <div class="nav-links"><a href="/tour">Tour</a><a href="/learn">Learn</a><a href="/questions">Questions</a><a href="/about">About</a></div>
+    <div class="nav-links"><a href="/learn">Learn</a><a href="/questions">Questions</a><a href="/about">About</a></div>
     <a class="btn" href="#get">Get the app</a>
   </nav>
 
@@ -140,7 +141,6 @@
       </div>
       </div>
     </div>
-    <p class="more-link"><a href="/tour">See all six screens</a></p>
   </div>
 </section>
 
