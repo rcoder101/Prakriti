@@ -297,33 +297,14 @@
   }
   .trust-item p { font-size: 0.95rem; color: var(--ink); line-height: 1.5; text-wrap: balance; }
 
-  /* Waitlist */
+  /* Get the app */
   .waitlist-box {
     background: var(--warm);
     border-radius: 20px; padding: 48px 32px; text-align: center;
   }
   .waitlist-box h2 { margin-bottom: 10px; }
   .waitlist-box p { color: var(--ink-soft); margin-bottom: 26px; }
-  .waitlist-form { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-  .email-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-  .phone-choice { border: 0; display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
-  .phone-choice legend { float: left; width: auto; font-size: 0.95rem; color: var(--ink); margin-right: 4px; }
-  .phone-choice label { cursor: pointer; }
-  .phone-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .phone-choice span {
-    display: inline-block; min-width: 96px; padding: 10px 20px; border-radius: 999px;
-    border: 1.5px solid var(--warm-border); background: #fff; color: var(--ink);
-    font-size: 0.95rem; font-weight: 500; transition: background 0.15s ease, border-color 0.15s ease;
-  }
-  .phone-choice input:checked + span { background: #E9EBE1; border-color: var(--cta); font-weight: 700; }
-  .phone-choice input:focus-visible + span { outline: 2px solid var(--sage); outline-offset: 2px; }
-  .waitlist-form input[type="email"] {
-    padding: 12px 18px; border-radius: 999px; border: 1.5px solid var(--warm-border);
-    font-size: 1rem; font-family: inherit; min-width: 280px; background: #fff;
-    color: var(--ink);
-  }
-  .waitlist-form input[type="email"]:focus { outline: 2px solid var(--sage); border-color: var(--sage); }
-  .form-note { font-size: 0.8rem; color: var(--ink-soft); margin-top: 14px; }
+  .store-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
   /* Footer */
   footer { padding: 48px 0 40px; font-size: 0.85rem; color: var(--ink-soft); }
@@ -342,9 +323,6 @@
     .steps, .patterns, .trust, .learn-grid { grid-template-columns: 1fr; }
     .gallery { grid-template-columns: repeat(2, 1fr); gap: 28px 14px; }
     .gallery figcaption { font-size: 0.9rem; }
-    /* Waitlist on a phone: the email box takes the full width, button under it */
-    .email-row { display: contents; }
-    #waitlist-email { width: 100%; min-width: 0; }
     .how-grid { grid-template-columns: 1fr; gap: 32px; }
     .app-shot { order: -1; }
     .about-story { grid-template-columns: 1fr; gap: 24px; margin-bottom: 48px; }
@@ -355,8 +333,6 @@
   .trust-band { padding-top: 56px; padding-bottom: 56px; }
   .trust-band h2.trust-title { font-size: 1.35rem; margin-bottom: 18px; }
   .patterns.helps .pattern h3 { margin-bottom: 6px; }
-  .beta-next { margin-top: 22px; }
-  .beta-next p { color: var(--ink); margin-bottom: 14px; }
 
   /* Questions */
   .faq { display: grid; gap: 12px; max-width: 46em; }
@@ -384,7 +360,7 @@
 <div class="wrap">
   <nav>
     <a class="wordmark" href="#">Ollie<span>Wise</span></a>
-    <a class="btn" href="#beta">Get the app</a>
+    <a class="btn" href="#get">Get the app</a>
   </nav>
 
   <header class="hero">
@@ -392,10 +368,10 @@
       <h1>Ready for deeper sleep, easier digestion and a calmer mind?</h1>
       <p class="lead why"><span>Ollie walks with you, one small habit at a time.</span></p>
       <div class="cta-row">
-        <a class="btn" href="#beta">Get the app</a>
+        <a class="btn" href="#get">Get the app</a>
         <a class="btn btn-quiet" href="#how">How it works</a>
       </div>
-      <p class="hint">Rooted in Ayurveda. Free on iPhone and Android while in beta.</p>
+      <p class="hint">Rooted in Ayurveda. Free to download on iPhone and Android.</p>
     </div>
     <div class="mascot-card">
       <div class="speech" id="ollie-speech">Evening. Time to wind down well.</div>
@@ -639,43 +615,21 @@
       </details>
       <details>
         <summary>What does it cost?</summary>
-        <p>OllieWise is free on iPhone and Android during the beta.</p>
+        <p>OllieWise is free to download on iPhone and Android.</p>
       </details>
     </div>
   </div>
 </section>
 
-<section id="beta">
+<section id="get">
+  <span id="beta"></span>
   <div class="wrap">
     <div class="waitlist-box">
-      <h2 id="waitlist-title">Try OllieWise now</h2>
-      <p id="waitlist-lead">OllieWise is free on iPhone and Android during the beta.
-      Tell us your phone and your email, and Ollie sends you the link.</p>
-      <form class="waitlist-form" id="waitlist-form"
-            action="/api/waitlist" method="post">
-        <fieldset class="phone-choice">
-          <legend>Which phone do you use?</legend>
-          <label><input type="radio" name="phone" value="iphone" required><span>iPhone</span></label>
-          <label><input type="radio" name="phone" value="android"><span>Android</span></label>
-        </fieldset>
-        <div class="email-row">
-          <input type="email" name="email" id="waitlist-email" placeholder="you@example.com"
-                 required aria-label="Email address" autocomplete="email" inputmode="email"
-                 autocapitalize="off" autocorrect="off" spellcheck="false">
-          <!-- Honeypot: hidden from humans, irresistible to bots -->
-          <input type="text" name="nickname" tabindex="-1" autocomplete="off"
-                 style="position:absolute; left:-9999px;" aria-hidden="true">
-          <button class="btn" type="submit">Get the app</button>
-        </div>
-      </form>
-      <p class="form-note" id="waitlist-note">No spam, and we never share your address.</p>
-      <div class="beta-next" id="beta-iphone" hidden>
-        <p>On your iPhone, install TestFlight from the App Store, then tap the button below and choose Accept, then Install.</p>
-        <a class="btn" href="https://testflight.apple.com/join/MwQbJQtA">Join the iPhone beta</a>
-      </div>
-      <div class="beta-next" id="beta-android" hidden>
-        <p>On your Android phone, tap the button below, then Become a tester, then Download it on Google Play.</p>
-        <a class="btn" href="https://play.google.com/apps/testing/com.olliewise.app">Join the Android beta</a>
+      <h2>Try OllieWise now</h2>
+      <p>Free to download on iPhone and Android.</p>
+      <div class="store-row">
+        <a class="btn" href="https://apps.apple.com/app/id__APP_STORE_ID__">Download on the App Store</a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.olliewise.app">Get it on Google Play</a>
       </div>
     </div>
   </div>
@@ -720,40 +674,6 @@
                            'Ollie the owl, asleep in her nest under a crescent moon'];
     document.getElementById('ollie-speech').textContent = slot[1];
 
-    // Waitlist: submit via fetch, thank inline instead of redirecting.
-    var form = document.getElementById('waitlist-form');
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var btn = form.querySelector('button');
-      btn.disabled = true; btn.textContent = 'One moment…';
-      fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
-      }).then(function (r) {
-        if (!r.ok) throw new Error();
-        return r.json();
-      }).then(function (data) {
-        form.style.display = 'none';
-        document.getElementById('waitlist-lead').style.display = 'none';
-        var phone = (new FormData(form)).get('phone');
-        document.getElementById('waitlist-title').textContent = "You're in the nest";
-        if (phone === 'iphone') {
-          document.getElementById('waitlist-note').textContent =
-            'Your link is on its way by email. You can also start right now.';
-          document.getElementById('beta-iphone').hidden = false;
-        } else {
-          document.getElementById('waitlist-note').textContent =
-            'Your link is on its way by email. You can also start right now.';
-          document.getElementById('beta-android').hidden = false;
-        }
-      }).catch(function () {
-        btn.disabled = false; btn.textContent = 'Get the app';
-        document.getElementById('waitlist-note').textContent =
-          'Hmm, that didn’t go through. Please try again in a moment.';
-      });
-    });
     var img = document.getElementById('ollie-img');
     if (!img.src.endsWith(slot[0])) { img.src = slot[0]; img.alt = slot[2]; }
 
