@@ -384,7 +384,7 @@ nav { flex-wrap: wrap; gap: 6px 16px; }
 #get .more-link { margin-top: 28px; }
 
 @media (max-width: 760px) {
-  .nav-links { order: 3; flex-basis: 100%; margin: 0 -12px; justify-content: space-between; }
+  .nav-links { order: 3; flex-basis: 100%; margin: 0 -12px; justify-content: flex-start; gap: 8px; }
   .nav-links a { padding: 10px 12px; }
   #how .steps.steps-shots { grid-template-columns: 1fr; gap: 44px; }
   .step-col .shot { max-width: 210px; }
