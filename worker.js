@@ -12,7 +12,7 @@ const WELCOME_FROM = 'Ollie at OllieWise <hello@olliewise.com>';
 // email points to the store listings. The site no longer shows the signup
 // form; this endpoint stays so an old link or a cached page still gets an
 // answer. (Beta, 2026-11-06 to launch: TestFlight and Play open testing.)
-const APP_STORE_LINK = 'https://apps.apple.com/app/id__APP_STORE_ID__';
+const APP_STORE_LINK = 'https://apps.apple.com/app/id6812908977';
 const PLAY_STORE_LINK = 'https://play.google.com/store/apps/details?id=com.olliewise.app';
 
 const SITE = 'https://olliewise.com';
