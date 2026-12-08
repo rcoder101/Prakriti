@@ -257,26 +257,28 @@ section.alt .step { background: var(--canvas); }
   background: var(--canvas); border-radius: 20px; padding: 28px;
   box-shadow: 0 4px 24px rgba(58, 46, 40, 0.05); text-align: center;
 }
+/* Ollie's talk bubble matches the app and the Home hero (Design,
+   2026-12-08): his words in italic, on the cream bubble ground
+   (ow-ollie-bg, --warm) with its hairline (ow-ollie-border, --warm-border). */
 .about-ollie .speech {
-  position: relative; display: inline-block; background: var(--card);
-  border: 2px solid #E6D9C2; border-radius: 26px; padding: 14px 20px;
-  font-size: 1.05rem; line-height: 1.45; color: var(--ink);
+  position: relative; display: inline-block; background: var(--warm);
+  border: 1px solid var(--warm-border); border-radius: 26px; padding: 14px 20px;
+  font-size: 1.05rem; font-style: italic; line-height: 1.45; color: var(--ink);
   margin-bottom: 24px; max-width: 17em; text-wrap: balance;
-  filter: drop-shadow(0 3px 8px rgba(58, 46, 40, 0.08));
 }
-/* Talk bubble tail pointing down at Ollie: an outline triangle with a white one inside */
+/* Talk bubble tail pointing down at Ollie: a hairline triangle with a cream one inside */
 .about-ollie .speech::before,
 .about-ollie .speech::after {
   content: ''; position: absolute; left: 50%; transform: translateX(-50%);
   border-left: 13px solid transparent; border-right: 13px solid transparent;
 }
-.about-ollie .speech::before { bottom: -16px; border-top: 16px solid #E6D9C2; }
-.about-ollie .speech::after  { bottom: -12px; border-top: 13px solid var(--card); border-left-width: 11px; border-right-width: 11px; }
+.about-ollie .speech::before { bottom: -15px; border-top: 15px solid var(--warm-border); }
+.about-ollie .speech::after  { bottom: -13px; border-top: 14px solid var(--warm); border-left-width: 12px; border-right-width: 12px; }
 .about-why p, .about-story p {
   color: var(--ink); font-size: 1.15rem; line-height: 1.6; max-width: 32em; text-wrap: pretty;
 }
 .about-why p + p, .about-story p + p { margin-top: 14px; }
-.about h3 { font-size: 1.25rem; margin-bottom: 12px; }
+/* Our story is a section heading at the site's h2 size (Design, 2026-12-08). */
 .about-story { max-width: 36em; margin-bottom: 56px; }
 .about-stage { position: relative; display: inline-block; width: 100%; max-width: 190px; line-height: 0; }
 .about-stage img { width: 100%; height: auto; }
@@ -409,26 +411,16 @@ nav { flex-wrap: wrap; gap: 6px 16px; }
   .page-head { padding-top: 16px; }
 }
 
-/* Questions, grouped (founder, 2026-12-08): three groups of three, each
-   on one of the app's blueprint chapter tints (dusk, sage, turmeric),
-   with the answers on white cards inside. Curious Ollie by the title. */
-.page-head-ollie .wrap { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; align-items: center; }
-.page-head-ollie h1, .page-head-ollie .section-lead { grid-column: 1; }
-.head-ollie { grid-column: 2; grid-row: 1 / span 2; width: 140px; height: 140px; object-fit: contain; }
+/* Questions, grouped (founder, 2026-12-08): three groups of three, with
+   the answers on white cards inside. Since Design's review (2026-12-08)
+   all three sit on one tint, Sage Mist, with no colored dot by the
+   heading, and Ollie no longer stands by the title (he is not speaking
+   or asking there). */
 .faq-groups { gap: 22px; }
-.faq-group { border-radius: 24px; padding: 22px 18px 18px; display: grid; gap: 10px; }
+.faq-group { background: #E9EBE1; border-radius: 24px; padding: 22px 18px 18px; display: grid; gap: 10px; }
 .faq-group h2 { font-size: 1.2rem; margin: 0 6px 6px; }
-.faq-group.g1 { background: #F0E9E6; --hue: #B8A0B4; }  /* Dusk Mauve */
-.faq-group.g2 { background: #F9EFD5; --hue: #F5C842; }  /* Turmeric Glow */
-.faq-group.g3 { background: #E9EBE1; --hue: #8AAE8F; }  /* Sage Mist */
-.faq-group h2 { display: flex; align-items: center; gap: 10px; }
-.faq-group h2::before {
-  content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--hue); flex-shrink: 0;
-}
 .faq-group details { box-shadow: none; }
 @media (max-width: 560px) {
-  .head-ollie { width: 96px; height: 96px; }
-  .page-head-ollie .wrap { column-gap: 12px; }
   .faq-group { padding: 18px 12px 12px; }
   .faq-group details { padding: 0 18px; }
 }

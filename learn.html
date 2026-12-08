@@ -78,21 +78,10 @@
     .nav-links { order: 3; flex-basis: 100%; margin: 0 -12px; justify-content: flex-start; gap: 8px; }
   }
 
-  /* Learn, broken up (founder, 2026-12-08): six tiles, then one short card
-     per topic with Ollie acting it out; the full read folds under
-     Read more. Pictures are the app's own art. */
-  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 8px 0 16px; }
-  .tiles a {
-    display: flex; flex-direction: column; align-items: center; gap: 6px;
-    background: #fff; border-radius: 18px; padding: 14px 8px 12px;
-    color: var(--ink); font-weight: 600; font-size: 0.95rem; text-decoration: none; text-align: center;
-    box-shadow: 0 4px 20px rgba(58, 46, 40, 0.05); transition: transform 0.15s ease;
-  }
-  .tiles a:hover { transform: translateY(-2px); color: var(--cta); }
-  .tiles img { width: 92px; height: 92px; object-fit: contain; }
-  /* The three Ollies of Your nature are one wide picture, so they get
-     the tile's width rather than a square. */
-  .tiles img.trio { width: 100%; max-width: 160px; }
+  /* Learn, broken up (founder, 2026-12-08): one short card per topic with
+     Ollie acting it out; the full read folds under Read more. Pictures
+     are the app's own art. The six picture tiles above the cards were
+     dropped (Design, 2026-12-08): each picture showed twice. */
   .topic {
     display: grid; grid-template-columns: 132px 1fr; gap: 22px; align-items: start;
     background: #fff; border-radius: 20px; padding: 24px; margin-top: 20px;
@@ -104,10 +93,11 @@
   .topic h2, .topic .term, .topic .gist { grid-column: 2; }
   .topic details { grid-column: 1 / -1; }
   .topic details[open] { margin-top: 4px; }
-  /* Your nature: the three Ollies are one wide picture, so on this card
-     they stand above the heading across the card. */
-  #doshas .topic-art { grid-column: 1 / -1; grid-row: auto; width: 100%; max-width: 300px; height: auto; margin-bottom: 12px; }
-  #doshas h2, #doshas .term, #doshas .gist { grid-column: 1 / -1; }
+  /* Your nature: laid out like the other five, the picture beside the
+     words (Design, 2026-12-08). The three Ollies are one wide picture,
+     so its column is wider than the square ones. */
+  #doshas { grid-template-columns: 200px 1fr; }
+  #doshas .topic-art { width: 200px; height: auto; margin-top: 6px; }
   .topic h2 { margin-bottom: 0; }
   .topic .term { margin-bottom: 8px; }
   .gist { font-size: 1.05rem; margin-bottom: 6px; }
@@ -122,13 +112,10 @@
   .topic details[open] summary { margin-bottom: 10px; }
   .topic details .ollie { margin: 14px 0; }
   @media (max-width: 560px) {
-    .tiles { gap: 10px; }
-    .tiles a { font-size: 0.85rem; padding: 12px 4px 10px; }
-    .tiles img { width: 72px; height: 72px; }
-    .tiles img.trio { width: 100%; height: 72px; }
     .topic { grid-template-columns: 84px 1fr; column-gap: 14px; padding: 18px; }
     .topic-art { width: 84px; height: 84px; }
-    #doshas .topic-art { width: 100%; max-width: 240px; height: auto; }
+    #doshas { grid-template-columns: 120px 1fr; }
+    #doshas .topic-art { width: 120px; height: auto; }
   }
 </style>
 </head>
@@ -144,15 +131,6 @@
 
   <h1>Learn the basics</h1>
   <p class="lead">Six short reads on the ideas behind every habit Ollie offers. Each takes about a minute.</p>
-  <nav class="tiles" aria-label="On this page">
-    <a href="#ayurveda"><img src="/art/learn_ayurveda.webp" width="220" height="220" alt="">Start here</a>
-    <a href="#dinacharya"><img src="/art/learn_dinacharya.webp" width="220" height="220" alt="">Daily routine</a>
-    <a href="#doshas"><img class="trio" src="/art/learn_doshas.webp?v=3" width="747" height="290" alt="">Your nature</a>
-    <a href="#agni"><img src="/art/learn_agni.webp" width="220" height="220" alt="">Digestion</a>
-    <a href="#gunas"><img src="/art/learn_gunas.webp" width="220" height="220" alt="">Your mind</a>
-    <a href="#seasons"><img src="/art/learn_seasons.webp" width="220" height="220" alt="">Seasons</a>
-  </nav>
-
   <article id="ayurveda" class="topic">
     <img class="topic-art" src="/art/learn_ayurveda.webp" width="220" height="220" alt="Ollie in reading glasses" loading="lazy">
     <div class="topic-body">
@@ -254,7 +232,7 @@
   <p class="note">OllieWise offers general wellness and lifestyle guidance inspired by Ayurvedic tradition. It is not a medical device and does not diagnose, treat, or cure any condition, and it is never a substitute for advice from your doctor or qualified health professional.</p>
 </div>
 <script>
-  // A tile, a link to /learn#agni, or the back button opens that topic's
+  // A link to /learn#agni, or the back button, opens that topic's
   // full read, so a shared link lands on the article, not a closed card.
   (function () {
     function openFromHash() {
