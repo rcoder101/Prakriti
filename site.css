@@ -435,3 +435,13 @@ nav { flex-wrap: wrap; gap: 6px 16px; }
   .faq-group { padding: 18px 12px 12px; }
   .faq-group details { padding: 0 18px; }
 }
+
+/* Questions page: one picture per group, so the page is not all text. */
+.faq-pic { margin: 2px 6px 10px; padding: 18px 16px 14px; background: var(--canvas); border-radius: 18px; text-align: center; }
+.faq-pic svg, .faq-pic img { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.faq-pic .tri { width: 260px; }
+.faq-pic .tri text { font: italic 500 15px "Plus Jakarta Sans", sans-serif; fill: var(--ink); }
+.faq-pic .trail { width: 100%; max-width: 460px; }
+.faq-pic img { width: 200px; }
+.faq-pic figcaption { margin-top: 10px; color: var(--ink-soft); font-size: .95rem; }
+@media (max-width: 600px) { .faq-pic { margin: 2px 0 10px; padding: 16px 8px 12px; } }
