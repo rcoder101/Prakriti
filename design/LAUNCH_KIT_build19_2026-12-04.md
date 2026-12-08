@@ -33,7 +33,7 @@ The same six screens and captions on the website gallery, the store screenshots 
 | 5 | Journal | Watch your weeks take shape. |
 | 6 | Tonight at night | Soft night colors for late evenings. |
 
-⚠️ Screen 2 shows the button "Start with three habits". Decide whether it clashes with "one at a time" before it goes in the store.
+Screen 2 shows the button "Start with one habit" (retaken 2026-12-07 after the app fix in Agni#43: the button now counts the habits that actually open, so it no longer clashes with "one at a time").
 
 ## 4. Channel map
 
