@@ -202,50 +202,32 @@
     #how .step h3 { margin-bottom: 6px; }
   }
 
-  /* A simplified drawing of the app's Today screen. Not a screenshot. */
+  /* Real screenshots from the app (build 19) */
   .app-shot { display: flex; justify-content: center; }
-  .app-phone {
-    zoom: 0.76; width: 390px; box-sizing: content-box; padding: 8px;
-    background: var(--ink); border-radius: 38px;
-    box-shadow: 0 8px 40px rgba(58, 46, 40, 0.12);
+  .shot {
+    display: block; width: 100%; max-width: 290px; height: auto;
+    border-radius: 30px; border: 7px solid var(--ink);
+    box-shadow: 0 8px 40px rgba(58, 46, 40, 0.12); background: var(--ink);
   }
-  .app-screen { background: var(--canvas); border-radius: 30px; overflow: hidden; font-size: 15px; line-height: 1.5; color: var(--ink); }
-  .app-body { padding: 32px 16px 28px; display: flex; flex-direction: column; gap: 24px; }
-  .app-greet { display: flex; align-items: center; gap: 12px; }
-  .app-ollie {
-    width: 60px; height: 60px; border-radius: 50%; background: #fff; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
+
+  /* Inside the app: one screen per idea */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; }
+  .gallery figure { text-align: center; }
+  .gallery .shot { margin: 0 auto 14px; max-width: 250px; }
+  .gallery figcaption { font-weight: 500; text-wrap: balance; }
+
+  /* Learn the basics */
+  .learn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .learn-card {
+    display: flex; flex-direction: column; background: var(--canvas); border-radius: 20px;
+    padding: 26px; text-decoration: none; color: var(--ink);
+    box-shadow: 0 4px 24px rgba(58, 46, 40, 0.05); transition: transform 0.15s ease;
   }
-  .app-ollie img { width: 40px; height: auto; }
-  .app-bubble {
-    background: var(--warm); border: 1px solid var(--warm-border); border-radius: 14px;
-    padding: 10px 14px; font-style: italic; font-weight: 500; line-height: 1.45;
-  }
-  .app-label { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; line-height: 1.2; text-transform: uppercase; margin-bottom: 10px; }
-  .app-habit { background: #E9EBE1; border: 1.5px solid var(--sage); border-radius: 14px; padding: 24px 20px; }
-  .app-habit-title { font-size: 17px; font-weight: 600; line-height: 1.3; margin-bottom: 8px; }
-  .app-habit-text { margin-bottom: 18px; }
-  .app-when { font-size: 13px; line-height: 1.4; }
-  .app-habit .app-when { margin-bottom: 6px; }
-  .app-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    background: #fff; border: 1px solid #E7E2DB; border-radius: 14px;
-    padding: 16px 18px; margin-top: 12px;
-  }
-  .app-row .app-habit-title { margin-bottom: 2px; }
-  .app-dot { width: 22px; height: 22px; border-radius: 50%; border: 1.6px solid var(--sage); flex-shrink: 0; }
-  .app-answers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .app-answers span {
-    height: 48px; border-radius: 8px; border: 1px solid #E7E2DB; background: #fff;
-    display: flex; align-items: center; justify-content: center; font-weight: 500;
-  }
-  .app-tabs {
-    display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #E7E2DB;
-    padding: 8px 16px 24px; text-align: center; font-size: 11px; line-height: 1.3;
-  }
-  .app-tabs span { min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; opacity: 0.45; }
-  .app-tabs span.on { opacity: 1; font-weight: 600; }
-  .app-tabs svg { width: 22px; height: 22px; color: var(--sage); }
+  .learn-card:hover { transform: translateY(-2px); }
+  .learn-card h3 { font-size: 1.1rem; margin-bottom: 4px; }
+  .learn-card .term { font-size: 0.85rem; color: var(--ink-soft); font-style: italic; margin-bottom: 10px; }
+  .learn-card p { font-size: 0.95rem; color: var(--ink-soft); flex: 1; }
+  .learn-card .more { margin-top: 14px; color: var(--cta); font-weight: 600; font-size: 0.95rem; }
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .step {
     background: var(--card); border-radius: 20px; padding: 26px;
@@ -357,7 +339,9 @@
     .hero { grid-template-columns: 1fr; gap: 28px; padding: 24px 0 48px; }
     .mascot-card { order: -1; max-width: 300px; margin: 0 auto; padding: 20px; }
     .mascot-card img#ollie-img, .ollie-stage { max-width: 168px; }
-    .steps, .patterns, .trust { grid-template-columns: 1fr; }
+    .steps, .patterns, .trust, .learn-grid { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: repeat(2, 1fr); gap: 28px 14px; }
+    .gallery figcaption { font-size: 0.9rem; }
     /* Waitlist on a phone: the email box takes the full width, button under it */
     .email-row { display: contents; }
     #waitlist-email { width: 100%; min-width: 0; }
@@ -380,7 +364,7 @@
 <div class="wrap">
   <nav>
     <a class="wordmark" href="#">Ollie<span>Wise</span></a>
-    <a class="btn" href="#beta">Get my invite</a>
+    <a class="btn" href="#beta">Get the app</a>
   </nav>
 
   <header class="hero">
@@ -388,7 +372,7 @@
       <h1>Ready for deeper sleep, easier digestion and a calmer mind?</h1>
       <p class="lead why"><span>Ollie walks with you, one small habit at a time.</span></p>
       <div class="cta-row">
-        <a class="btn" href="#beta">Get my invite</a>
+        <a class="btn" href="#beta">Get the app</a>
         <a class="btn btn-quiet" href="#how">How it works</a>
       </div>
       <p class="hint">Rooted in Ayurveda. Free on iPhone and Android while in beta.</p>
@@ -500,38 +484,13 @@
           <circle cx="17.5" cy="5.5" r="2.3"/>
           <path d="M17.5 1.8v.9M17.5 8.3v.9M13.8 5.5h.9M20.3 5.5h.9"/>
         </svg>Feel the difference</h3>
-        <p>Ollie picks one small habit at a time for what you want to change, and checks in each week on how you feel.</p>
+        <p>Ollie picks small habits for what you want to change. When one has settled, Ollie offers the next, never more than you asked for.</p>
       </div>
     </div>
-      <!-- Simplified drawing of the Today screen. Wording matches the app. -->
-      <div class="app-shot" role="img" aria-label="The Today screen in the OllieWise app. Ollie says: Morning. Let's make today count. Three habits for today: Warm water on waking, Five quiet minutes, and Evening wind down.">
-        <div class="app-phone" aria-hidden="true">
-          <div class="app-screen">
-            <div class="app-body">
-              <div class="app-greet">
-                <div class="app-ollie"><img src="ollie_clean.png" alt="" loading="lazy"></div>
-                <div class="app-bubble">Morning. Let's make today count.</div>
-              </div>
-              <div>
-                <div class="app-label">Today</div>
-                <div class="app-habit">
-                  <div class="app-when">This morning</div>
-                  <div class="app-habit-title">Warm water on waking</div>
-                  <div class="app-habit-text">Drink warm water soon after waking.</div>
-                  <div class="app-answers"><span>Did it</span><span>Kind of</span><span>Not today</span></div>
-                </div>
-                <div class="app-row"><div><div class="app-habit-title">Five quiet minutes</div><div class="app-when">This morning</div></div><span class="app-dot"></span></div>
-                <div class="app-row"><div><div class="app-habit-title">Evening wind down</div><div class="app-when">This evening</div></div><span class="app-dot"></span></div>
-              </div>
-            </div>
-            <div class="app-tabs">
-              <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Today</span>
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M12 9h5M12 13h5"/></svg>Journal</span>
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>Blueprint</span>
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/></svg>Settings</span>
-            </div>
-          </div>
-        </div>
+      <!-- A real screenshot of Today, from build 19. -->
+      <div class="app-shot">
+        <img class="shot" src="screens/today.jpg" width="603" height="1311" loading="lazy"
+             alt="The Today screen in OllieWise. Ollie says winter is here, above the habit Same wake time with the answers Did it, Kind of and Not today, and a trail of footprints for Five quiet minutes.">
       </div>
     </div>
   </div>
@@ -559,7 +518,23 @@
   </div>
 </section>
 
-<section class="alt about" id="about">
+<section class="alt" id="inside">
+  <div class="wrap">
+    <p class="kicker">Inside the app</p>
+    <h2>A look inside OllieWise</h2>
+    <p class="section-lead">Real screens from the app, the way you will see them.</p>
+    <div class="gallery">
+      <figure><img class="shot" src="screens/today.jpg" width="603" height="1311" loading="lazy" alt="Today: the habit Same wake time, and a trail of footprints for Five quiet minutes"><figcaption>One small habit at a time, made for you.</figcaption></figure>
+      <figure><img class="shot" src="screens/blueprint_need.jpg" width="603" height="1311" loading="lazy" alt="Your blueprint: what you need most, with habits for deeper sleep"><figcaption>A daily routine built for your nature.</figcaption></figure>
+      <figure><img class="shot" src="screens/tonight.jpg" width="603" height="1311" loading="lazy" alt="Tonight: how you feel right now, and the evening wind down steps"><figcaption>Wind down gently each evening.</figcaption></figure>
+      <figure><img class="shot" src="screens/mind_wheel_sattva.jpg" width="603" height="1311" loading="lazy" alt="Your mind: a wheel of Sattva, Rajas and Tamas, with Ollie explaining Sattva"><figcaption>Name how you feel. Learn what it means.</figcaption></figure>
+      <figure><img class="shot" src="screens/journal.jpg" width="603" height="1311" loading="lazy" alt="Journal: more rested mornings since day one, and a ring of your feelings"><figcaption>Watch your weeks take shape.</figcaption></figure>
+      <figure><img class="shot" src="screens/tonight_night.jpg" width="603" height="1311" loading="lazy" alt="Tonight in night colors, warm and dark"><figcaption>Soft night colors for late evenings.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
   <div class="wrap">
     <h2>Why OllieWise</h2>
     <p class="about-why">You want to sleep through the night, enjoy your meals without discomfort,
@@ -588,12 +563,28 @@
   </div>
 </section>
 
+<section class="alt" id="learn">
+  <div class="wrap">
+    <p class="kicker">Learn</p>
+    <h2>Learn the basics of Ayurveda</h2>
+    <p class="section-lead">Six short reads on the ideas behind every habit Ollie offers.</p>
+    <div class="learn-grid">
+      <a class="learn-card" href="/learn#ayurveda"><h3>What Ayurveda is</h3><p class="term">Ayurveda</p><p>The knowledge of life, and why it starts with keeping a healthy person well.</p><span class="more">Read more</span></a>
+      <a class="learn-card" href="/learn#dinacharya"><h3>A daily routine</h3><p class="term">dinacharya</p><p>Why small things done at the same time each day matter so much.</p><span class="more">Read more</span></a>
+      <a class="learn-card" href="/learn#doshas"><h3>Your nature</h3><p class="term">vata, pitta, kapha</p><p>The three doshas, and why everyone is a blend of all three.</p><span class="more">Read more</span></a>
+      <a class="learn-card" href="/learn#agni"><h3>Your digestive fire</h3><p class="term">agni and ama</p><p>Why Ayurveda looks at digestion first.</p><span class="more">Read more</span></a>
+      <a class="learn-card" href="/learn#gunas"><h3>Your mind</h3><p class="term">sattva, rajas, tamas</p><p>Three qualities of mind, and how to tell which one is leading.</p><span class="more">Read more</span></a>
+      <a class="learn-card" href="/learn#seasons"><h3>The seasons</h3><p class="term">ritucharya</p><p>Why your routine turns with the year, gently, over a week.</p><span class="more">Read more</span></a>
+    </div>
+  </div>
+</section>
+
 <section id="beta">
   <div class="wrap">
     <div class="waitlist-box">
       <h2 id="waitlist-title">Try OllieWise now</h2>
       <p id="waitlist-lead">OllieWise is free on iPhone and Android during the beta.
-      Tell us your phone and your email, and Ollie sends your invite.</p>
+      Tell us your phone and your email, and Ollie sends you the link.</p>
       <form class="waitlist-form" id="waitlist-form"
             action="/api/waitlist" method="post">
         <fieldset class="phone-choice">
@@ -608,7 +599,7 @@
           <!-- Honeypot: hidden from humans, irresistible to bots -->
           <input type="text" name="nickname" tabindex="-1" autocomplete="off"
                  style="position:absolute; left:-9999px;" aria-hidden="true">
-          <button class="btn" type="submit">Get my invite</button>
+          <button class="btn" type="submit">Get the app</button>
         </div>
       </form>
       <p class="form-note" id="waitlist-note">No spam, and we never share your address.</p>
@@ -684,15 +675,15 @@
         document.getElementById('waitlist-title').textContent = "You're in the nest";
         if (phone === 'iphone') {
           document.getElementById('waitlist-note').textContent =
-            'Your invite is on its way by email. You can also start right now.';
+            'Your link is on its way by email. You can also start right now.';
           document.getElementById('beta-iphone').hidden = false;
         } else {
           document.getElementById('waitlist-note').textContent =
-            'Your invite is on its way by email. You can also start right now.';
+            'Your link is on its way by email. You can also start right now.';
           document.getElementById('beta-android').hidden = false;
         }
       }).catch(function () {
-        btn.disabled = false; btn.textContent = 'Get my invite';
+        btn.disabled = false; btn.textContent = 'Get the app';
         document.getElementById('waitlist-note').textContent =
           'Hmm, that didn’t go through. Please try again in a moment.';
       });
