@@ -56,11 +56,36 @@
   .btn:hover { background: var(--cta-pressed); }
   .note { margin-top: 32px; font-size: 0.85rem; color: var(--ink-soft); }
   a { color: var(--cta); }
+
+  /* The top bar every page shares (2026-12-08), sized like the other
+     pages so it does not jump when moving between them. The reading
+     column below stays narrow. */
+  .topwrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+  .topwrap nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; padding: 22px 0; }
+  .topwrap .wordmark { font-size: 2rem; margin-bottom: 0; }
+  .nav-links { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+  .nav-links a {
+    padding: 10px 12px; color: var(--ink); font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; border-radius: 999px;
+  }
+  .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--cta); }
+  .topwrap .btn { margin-top: 0; font-size: 0.95rem; }
+  .topwrap + .wrap { padding-top: 16px; }
+  #get { scroll-margin-top: 16px; }
+  @media (max-width: 760px) {
+    .nav-links { order: 3; flex-basis: 100%; margin: 0 -12px; justify-content: flex-start; gap: 8px; }
+  }
 </style>
 </head>
 <body>
+<div class="topwrap">
+  <nav aria-label="Main">
+    <a class="wordmark" href="/">Ollie<span>Wise</span></a>
+    <div class="nav-links"><a href="/learn" aria-current="page">Learn</a><a href="/questions">Questions</a><a href="/about">About</a></div>
+    <a class="btn" href="#get">Get the app</a>
+  </nav>
+</div>
 <div class="wrap">
-  <a class="wordmark" href="/">Ollie<span>Wise</span></a>
 
   <h1>Learn the basics of Ayurveda</h1>
   <p class="lead">Six short reads on the ideas behind every habit Ollie offers. Each takes about a minute.</p>
@@ -124,7 +149,7 @@
     <p class="source">Source: Aṣṭāṅga Hṛdayam, Sūtrasthāna 3, including verses 58 and 59 on the change of season.</p>
   </article>
 
-  <div class="cta">
+  <div class="cta" id="get">
     <p>Ready to start, one small habit at a time?</p>
     <a class="btn" href="/#get">Get the app</a>
   </div>
