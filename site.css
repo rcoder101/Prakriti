@@ -321,6 +321,10 @@ footer .links { display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 12px; 
 footer a { color: var(--cta); text-decoration: none; }
 footer .marks { font-size: 0.75rem; margin-top: 8px; }
 footer a:hover { color: var(--cta-pressed); }
+/* 44 px of tappable height on the small text links, with no change to how
+   they look or sit: the padding is taken back by the negative margin
+   (Design, 2026-12-08). */
+footer .links a, .more-link a { display: inline-block; padding: 11px 0; margin: -11px 0; }
 /* Follow Ollie: Instagram, YouTube and Facebook as icons (founder,
    2026-12-08), each glyph whole and in one color, as their brand rules
    allow. 44 px tap targets. */
@@ -330,7 +334,9 @@ footer .social svg { width: 24px; height: 24px; fill: currentColor; }
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; gap: 28px; padding: 24px 0 48px; }
-  .mascot-card { order: -1; max-width: 300px; margin: 0 auto; padding: 20px; }
+  /* The question and the two buttons come first on a phone, then Ollie
+     (Design, 2026-12-08). */
+  .mascot-card { max-width: 300px; margin: 0 auto; padding: 20px; }
   .mascot-card img#ollie-img, .ollie-stage { max-width: 168px; }
   .steps, .patterns, .trust, .learn-grid { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: repeat(2, 1fr); gap: 28px 14px; }
@@ -402,8 +408,17 @@ nav { flex-wrap: wrap; gap: 6px 16px; }
 @media (max-width: 760px) {
   .nav-links { order: 3; flex-basis: 100%; margin: 0 -12px; justify-content: flex-start; gap: 8px; }
   .nav-links a { padding: 10px 12px; }
-  #how .steps.steps-shots { grid-template-columns: 1fr; gap: 44px; }
-  .step-col .shot { max-width: 210px; }
+  /* On a phone the three steps sit in a row you swipe sideways, each step
+     with its screen, the next one peeking in, so the badges are a few
+     scrolls down rather than five screens (Design, 2026-12-08). */
+  #how .steps.steps-shots {
+    display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -24px; padding: 0 24px 6px; scroll-padding: 0 24px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  #how .steps.steps-shots::-webkit-scrollbar { display: none; }
+  .steps-shots .step-col { flex: 0 0 80%; scroll-snap-align: start; }
+  .step-col .shot { max-width: 180px; margin-bottom: 18px; }
   .page-head { padding-top: 16px; }
 }
 
