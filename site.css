@@ -258,15 +258,20 @@ section.alt .step { background: var(--canvas); }
   box-shadow: 0 4px 24px rgba(58, 46, 40, 0.05); text-align: center;
 }
 .about-ollie .speech {
-  position: relative; display: inline-block; background: var(--warm);
-  border-radius: 16px; padding: 12px 18px; font-size: 1.05rem; line-height: 1.45;
-  color: var(--ink); margin-bottom: 18px; max-width: 17em; text-wrap: balance;
+  position: relative; display: inline-block; background: var(--card);
+  border: 2px solid #E6D9C2; border-radius: 26px; padding: 14px 20px;
+  font-size: 1.05rem; line-height: 1.45; color: var(--ink);
+  margin-bottom: 24px; max-width: 17em; text-wrap: balance;
+  filter: drop-shadow(0 3px 8px rgba(58, 46, 40, 0.08));
 }
+/* Talk bubble tail pointing down at Ollie: an outline triangle with a white one inside */
+.about-ollie .speech::before,
 .about-ollie .speech::after {
-  content: ''; position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%);
-  border-left: 9px solid transparent; border-right: 9px solid transparent;
-  border-top: 9px solid var(--warm);
+  content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+  border-left: 13px solid transparent; border-right: 13px solid transparent;
 }
+.about-ollie .speech::before { bottom: -16px; border-top: 16px solid #E6D9C2; }
+.about-ollie .speech::after  { bottom: -12px; border-top: 13px solid var(--card); border-left-width: 11px; border-right-width: 11px; }
 .about-why p, .about-story p {
   color: var(--ink); font-size: 1.15rem; line-height: 1.6; max-width: 32em; text-wrap: pretty;
 }
