@@ -75,6 +75,50 @@
   @media (max-width: 760px) {
     .nav-links { order: 3; flex-basis: 100%; margin: 0 -12px; justify-content: flex-start; gap: 8px; }
   }
+
+  /* Learn, broken up (founder, 2026-12-08): six tiles, then one short card
+     per topic with Ollie acting it out; the full read folds under
+     Read more. Pictures are the app's own art. */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 8px 0 16px; }
+  .tiles a {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    background: #fff; border-radius: 18px; padding: 14px 8px 12px;
+    color: var(--ink); font-weight: 600; font-size: 0.95rem; text-decoration: none; text-align: center;
+    box-shadow: 0 4px 20px rgba(58, 46, 40, 0.05); transition: transform 0.15s ease;
+  }
+  .tiles a:hover { transform: translateY(-2px); color: var(--cta); }
+  .tiles img { width: 92px; height: 92px; object-fit: contain; }
+  .topic {
+    display: grid; grid-template-columns: 132px 1fr; gap: 22px; align-items: start;
+    background: #fff; border-radius: 20px; padding: 24px; margin-top: 20px;
+  }
+  .topic-art { width: 132px; height: 132px; object-fit: contain; grid-row: 1 / span 3; }
+  /* Ollie sits beside the heading; the full read takes the card's width. */
+  .topic { row-gap: 0; }
+  .topic-body { display: contents; }
+  .topic h2, .topic .term, .topic .gist { grid-column: 2; }
+  .topic details { grid-column: 1 / -1; }
+  .topic details[open] { margin-top: 4px; }
+  .topic h2 { margin-bottom: 0; }
+  .topic .term { margin-bottom: 8px; }
+  .gist { font-size: 1.05rem; margin-bottom: 6px; }
+  .topic details summary {
+    cursor: pointer; list-style: none; display: inline-block; padding: 6px 0;
+    color: var(--cta); font-weight: 600;
+  }
+  .topic details summary::-webkit-details-marker { display: none; }
+  .topic details summary:focus-visible { outline: 2px solid var(--cta); outline-offset: 3px; border-radius: 6px; }
+  .topic details .less, .topic details[open] .more { display: none; }
+  .topic details[open] .less { display: inline; }
+  .topic details[open] summary { margin-bottom: 10px; }
+  .topic details .ollie { margin: 14px 0; }
+  @media (max-width: 560px) {
+    .tiles { gap: 10px; }
+    .tiles a { font-size: 0.85rem; padding: 12px 4px 10px; }
+    .tiles img { width: 72px; height: 72px; }
+    .topic { grid-template-columns: 84px 1fr; column-gap: 14px; padding: 18px; }
+    .topic-art { width: 84px; height: 84px; }
+  }
 </style>
 </head>
 <body>
@@ -89,64 +133,106 @@
 
   <h1>Learn the basics of Ayurveda</h1>
   <p class="lead">Six short reads on the ideas behind every habit Ollie offers. Each takes about a minute.</p>
-  <nav class="toc" aria-label="On this page">
-    <a href="#ayurveda">Ayurveda</a>
-    <a href="#dinacharya">Daily routine</a>
-    <a href="#doshas">Your nature</a>
-    <a href="#agni">Digestion</a>
-    <a href="#gunas">Your mind</a>
-    <a href="#seasons">Seasons</a>
+  <nav class="tiles" aria-label="On this page">
+    <a href="#ayurveda"><img src="/art/learn_ayurveda.webp" width="220" height="220" alt="">Ayurveda</a>
+    <a href="#dinacharya"><img src="/art/learn_dinacharya.webp" width="220" height="220" alt="">Daily routine</a>
+    <a href="#doshas"><img src="/art/learn_doshas.webp" width="220" height="220" alt="">Your nature</a>
+    <a href="#agni"><img src="/art/learn_agni.webp" width="220" height="220" alt="">Digestion</a>
+    <a href="#gunas"><img src="/art/learn_gunas.webp" width="220" height="220" alt="">Your mind</a>
+    <a href="#seasons"><img src="/art/learn_seasons.webp" width="220" height="220" alt="">Seasons</a>
   </nav>
 
-  <article id="ayurveda">
-    <h2>What Ayurveda is</h2>
-    <p class="term">Ayurveda, the knowledge of life</p>
-    <p>Ayurveda is a system of wellbeing from India, written down more than two thousand years ago. Its name joins two Sanskrit words: <em>ayus</em>, life, and <em>veda</em>, knowledge.</p>
-    <p>The classical texts give it two aims, in this order: to keep a healthy person healthy, and to ease the troubles of someone who is unwell. OllieWise lives entirely in the first. It is about the everyday habits that keep you well, not about treating illness.</p>
-    <p class="source">Source: Caraka Saṃhitā, Sūtrasthāna 30.</p>
+  <article id="ayurveda" class="topic">
+    <img class="topic-art" src="/art/learn_ayurveda.webp" width="220" height="220" alt="Ollie in reading glasses" loading="lazy">
+    <div class="topic-body">
+      <h2>What Ayurveda is</h2>
+      <p class="term">Ayurveda, the knowledge of life</p>
+      <p class="gist">Why it starts with keeping a healthy person well.</p>
+      <details>
+        <summary><span class="more">Read more</span><span class="less">Show less</span></summary>
+      <p>Ayurveda is a system of wellbeing from India, written down more than two thousand years ago. Its name joins two Sanskrit words: <em>ayus</em>, life, and <em>veda</em>, knowledge.</p>
+      <p>The classical texts give it two aims, in this order: to keep a healthy person healthy, and to ease the troubles of someone who is unwell. OllieWise lives entirely in the first. It is about the everyday habits that keep you well, not about treating illness.</p>
+      <p class="source">Source: Caraka Saṃhitā, Sūtrasthāna 30.</p>
+      </details>
+    </div>
   </article>
 
-  <article id="dinacharya">
-    <h2>A daily routine</h2>
-    <p class="term">dinacharya</p>
-    <p>The classical texts open their advice on health with a single day. Wake early, clean your teeth and tongue, drink water, move your body, eat your main meal when digestion is strongest, and wind down well before sleep.</p>
-    <p>None of these is dramatic on its own. Their strength is rhythm: the same small things at the same times, so your body knows what comes next. That is why Ollie offers one habit at a time, and waits until it has settled before offering another.</p>
-    <div class="ollie"><strong>In the app:</strong> each habit carries a trail of footprints, and a leaf when it has settled.</div>
-    <p class="source">Source: Aṣṭāṅga Hṛdayam, Sūtrasthāna 2, the chapter on the daily routine.</p>
+  <article id="dinacharya" class="topic">
+    <img class="topic-art" src="/art/learn_dinacharya.webp" width="220" height="220" alt="Ollie waking at sunrise" loading="lazy">
+    <div class="topic-body">
+      <h2>A daily routine</h2>
+      <p class="term">dinacharya</p>
+      <p class="gist">Why small things done at the same time each day matter so much.</p>
+      <details>
+        <summary><span class="more">Read more</span><span class="less">Show less</span></summary>
+      <p>The classical texts open their advice on health with a single day. Wake early, clean your teeth and tongue, drink water, move your body, eat your main meal when digestion is strongest, and wind down well before sleep.</p>
+      <p>None of these is dramatic on its own. Their strength is rhythm: the same small things at the same times, so your body knows what comes next. That is why Ollie offers one habit at a time, and waits until it has settled before offering another.</p>
+      <div class="ollie"><strong>In the app:</strong> each habit carries a trail of footprints, and a leaf when it has settled.</div>
+      <p class="source">Source: Aṣṭāṅga Hṛdayam, Sūtrasthāna 2, the chapter on the daily routine.</p>
+      </details>
+    </div>
   </article>
 
-  <article id="doshas">
-    <h2>Your nature</h2>
-    <p class="term">vata, pitta and kapha, the three doshas</p>
-    <p>Ayurveda describes three forces at work in every body. <em>Vata</em> is movement: light, dry and quick. <em>Pitta</em> is transformation: warm, sharp and focused. <em>Kapha</em> is structure: steady, soft and enduring.</p>
-    <p>Everyone has all three. The mix you were born with is your <em>prakriti</em>, your nature, and it stays with you for life. How you are right now, after a stressful month or a change of season, is your <em>vikriti</em>, your current state. The two are different reads, and a good routine looks at both.</p>
-    <div class="ollie"><strong>In the app:</strong> Your mix shows where you sit among the three, as a blend rather than a box.</div>
-    <p class="source">Source: Aṣṭāṅga Hṛdayam, Sūtrasthāna 1.</p>
+  <article id="doshas" class="topic">
+    <img class="topic-art" src="/art/learn_doshas.webp" width="220" height="220" alt="Three Ollies side by side" loading="lazy">
+    <div class="topic-body">
+      <h2>Your nature</h2>
+      <p class="term">vata, pitta and kapha, the three doshas</p>
+      <p class="gist">The three doshas, and why everyone is a blend of all three.</p>
+      <details>
+        <summary><span class="more">Read more</span><span class="less">Show less</span></summary>
+      <p>Ayurveda describes three forces at work in every body. <em>Vata</em> is movement: light, dry and quick. <em>Pitta</em> is transformation: warm, sharp and focused. <em>Kapha</em> is structure: steady, soft and enduring.</p>
+      <p>Everyone has all three. The mix you were born with is your <em>prakriti</em>, your nature, and it stays with you for life. How you are right now, after a stressful month or a change of season, is your <em>vikriti</em>, your current state. The two are different reads, and a good routine looks at both.</p>
+      <div class="ollie"><strong>In the app:</strong> Your mix shows where you sit among the three, as a blend rather than a box.</div>
+      <p class="source">Source: Aṣṭāṅga Hṛdayam, Sūtrasthāna 1.</p>
+      </details>
+    </div>
   </article>
 
-  <article id="agni">
-    <h2>Your digestive fire</h2>
-    <p class="term">agni and ama</p>
-    <p>Ayurveda pays close attention to digestion, which it calls <em>agni</em>, fire. When the fire burns steadily, food becomes nourishment. The texts describe four ways it can burn: balanced, irregular, too sharp, or slow.</p>
-    <p>When digestion cannot keep up, what is left over builds up. This residue is called <em>ama</em>. You may know it as heaviness after a rushed meal, a coated tongue in the morning, or a foggy head. It comes and goes, and a steady daily routine is how it clears. That is why Ollie asks about digestion first.</p>
-    <p class="source">Sources: Caraka Saṃhitā, Vimānasthāna 6, on the four states of agni; Aṣṭāṅga Hṛdayam, Sūtrasthāna 13, on ama.</p>
+  <article id="agni" class="topic">
+    <img class="topic-art" src="/art/learn_agni.webp" width="220" height="220" alt="Ollie eating a warm bowl" loading="lazy">
+    <div class="topic-body">
+      <h2>Your digestive fire</h2>
+      <p class="term">agni and ama</p>
+      <p class="gist">Why Ayurveda looks at digestion first.</p>
+      <details>
+        <summary><span class="more">Read more</span><span class="less">Show less</span></summary>
+      <p>Ayurveda pays close attention to digestion, which it calls <em>agni</em>, fire. When the fire burns steadily, food becomes nourishment. The texts describe four ways it can burn: balanced, irregular, too sharp, or slow.</p>
+      <p>When digestion cannot keep up, what is left over builds up. This residue is called <em>ama</em>. You may know it as heaviness after a rushed meal, a coated tongue in the morning, or a foggy head. It comes and goes, and a steady daily routine is how it clears. That is why Ollie asks about digestion first.</p>
+      <p class="source">Sources: Caraka Saṃhitā, Vimānasthāna 6, on the four states of agni; Aṣṭāṅga Hṛdayam, Sūtrasthāna 13, on ama.</p>
+      </details>
+    </div>
   </article>
 
-  <article id="gunas">
-    <h2>Your mind</h2>
-    <p class="term">sattva, rajas and tamas</p>
-    <p>Ayurveda describes the mind through three qualities. <em>Sattva</em> is the mind at its clearest and calmest. <em>Rajas</em> is the mind in motion, driven and restless. <em>Tamas</em> is the mind slowed down, heavy and resting.</p>
-    <p>All three have their place: rajas gets things done, and tamas lets you sleep. Trouble starts when one leads for too long. Noticing which one is leading is the first step, and a quiet routine tends to bring sattva forward.</p>
-    <div class="ollie"><strong>In the app:</strong> Your mind lets you pick how you feel each evening, and Ollie tells you what each part of the wheel means.</div>
-    <p class="source">Source: Aṣṭāṅga Hṛdayam, Sūtrasthāna 1.</p>
+  <article id="gunas" class="topic">
+    <img class="topic-art" src="/art/learn_gunas.webp" width="220" height="220" alt="Ollie meditating beside a tulsi plant" loading="lazy">
+    <div class="topic-body">
+      <h2>Your mind</h2>
+      <p class="term">sattva, rajas and tamas</p>
+      <p class="gist">Three qualities of mind, and how to tell which one is leading.</p>
+      <details>
+        <summary><span class="more">Read more</span><span class="less">Show less</span></summary>
+      <p>Ayurveda describes the mind through three qualities. <em>Sattva</em> is the mind at its clearest and calmest. <em>Rajas</em> is the mind in motion, driven and restless. <em>Tamas</em> is the mind slowed down, heavy and resting.</p>
+      <p>All three have their place: rajas gets things done, and tamas lets you sleep. Trouble starts when one leads for too long. Noticing which one is leading is the first step, and a quiet routine tends to bring sattva forward.</p>
+      <div class="ollie"><strong>In the app:</strong> Your mind lets you pick how you feel each evening, and Ollie tells you what each part of the wheel means.</div>
+      <p class="source">Source: Aṣṭāṅga Hṛdayam, Sūtrasthāna 1.</p>
+      </details>
+    </div>
   </article>
 
-  <article id="seasons">
-    <h2>The seasons</h2>
-    <p class="term">ritucharya</p>
-    <p>A routine that suits January may not suit July. The classical texts divide the year into six seasons of about two months each, and adjust food, sleep and activity to each one. Many parts of the world have four seasons, and the same idea applies.</p>
-    <p>The texts also warn against changing all at once. In the last week of a season you gently let go of its habits, and in the first week of the next you gently take up the new ones. Ollie follows the same rule, using only your approximate area to know your season.</p>
-    <p class="source">Source: Aṣṭāṅga Hṛdayam, Sūtrasthāna 3, including verses 58 and 59 on the change of season.</p>
+  <article id="seasons" class="topic">
+    <img class="topic-art" src="/art/learn_seasons.webp" width="220" height="220" alt="Ollie by a tree in spring blossom" loading="lazy">
+    <div class="topic-body">
+      <h2>The seasons</h2>
+      <p class="term">ritucharya</p>
+      <p class="gist">Why your routine turns with the year, gently, over a week.</p>
+      <details>
+        <summary><span class="more">Read more</span><span class="less">Show less</span></summary>
+      <p>A routine that suits January may not suit July. The classical texts divide the year into six seasons of about two months each, and adjust food, sleep and activity to each one. Many parts of the world have four seasons, and the same idea applies.</p>
+      <p>The texts also warn against changing all at once. In the last week of a season you gently let go of its habits, and in the first week of the next you gently take up the new ones. Ollie follows the same rule, using only your approximate area to know your season.</p>
+      <p class="source">Source: Aṣṭāṅga Hṛdayam, Sūtrasthāna 3, including verses 58 and 59 on the change of season.</p>
+      </details>
+    </div>
   </article>
 
   <div class="cta" id="get">
@@ -156,5 +242,18 @@
 
   <p class="note">OllieWise offers general wellness and lifestyle guidance inspired by Ayurvedic tradition. It is not a medical device and does not diagnose, treat, or cure any condition, and it is never a substitute for advice from your doctor or qualified health professional.</p>
 </div>
+<script>
+  // A tile, a link to /learn#agni, or the back button opens that topic's
+  // full read, so a shared link lands on the article, not a closed card.
+  (function () {
+    function openFromHash() {
+      var el = location.hash && document.getElementById(location.hash.slice(1));
+      var d = el && el.querySelector('details');
+      if (d) d.open = true;
+    }
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+  })();
+</script>
 </body>
 </html>
