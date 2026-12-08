@@ -94,10 +94,10 @@
   .topic details { grid-column: 1 / -1; }
   .topic details[open] { margin-top: 4px; }
   /* Your nature: laid out like the other five, the picture beside the
-     words (Design, 2026-12-08). The three Ollies are one wide picture,
-     so its column is wider than the square ones. */
-  #doshas { grid-template-columns: 200px 1fr; }
-  #doshas .topic-art { width: 200px; height: auto; margin-top: 6px; }
+     words in the same column width, so its words line up with theirs
+     (Design, 2026-12-08). The three Ollies are one wide picture, so it
+     keeps its shape and sits shorter than the square ones. */
+  #doshas .topic-art { height: auto; margin-top: 6px; }
   .topic h2 { margin-bottom: 0; }
   .topic .term { margin-bottom: 8px; }
   .gist { font-size: 1.05rem; margin-bottom: 6px; }
@@ -114,8 +114,7 @@
   @media (max-width: 560px) {
     .topic { grid-template-columns: 84px 1fr; column-gap: 14px; padding: 18px; }
     .topic-art { width: 84px; height: 84px; }
-    #doshas { grid-template-columns: 120px 1fr; }
-    #doshas .topic-art { width: 120px; height: auto; }
+    #doshas .topic-art { height: auto; }
   }
 </style>
 </head>

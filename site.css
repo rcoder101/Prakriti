@@ -258,12 +258,12 @@ section.alt .step { background: var(--canvas); }
   box-shadow: 0 4px 24px rgba(58, 46, 40, 0.05); text-align: center;
 }
 /* Ollie's talk bubble matches the app and the Home hero (Design,
-   2026-12-08): his words in italic, on the cream bubble ground
+   2026-12-08): his words in italic at medium weight (500), as in the app, on the cream bubble ground
    (ow-ollie-bg, --warm) with its hairline (ow-ollie-border, --warm-border). */
 .about-ollie .speech {
   position: relative; display: inline-block; background: var(--warm);
   border: 1px solid var(--warm-border); border-radius: 26px; padding: 14px 20px;
-  font-size: 1.05rem; font-style: italic; line-height: 1.45; color: var(--ink);
+  font-size: 1.05rem; font-style: italic; font-weight: 500; line-height: 1.45; color: var(--ink);
   margin-bottom: 24px; max-width: 17em; text-wrap: balance;
 }
 /* Talk bubble tail pointing down at Ollie: a hairline triangle with a cream one inside */
