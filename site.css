@@ -390,3 +390,27 @@ nav { flex-wrap: wrap; gap: 6px 16px; }
   .step-col .shot { max-width: 210px; }
   .page-head { padding-top: 16px; }
 }
+
+/* Questions, grouped (founder, 2026-12-08): three groups of three, each
+   on one of the app's blueprint chapter tints (dusk, sage, turmeric),
+   with the answers on white cards inside. Curious Ollie by the title. */
+.page-head-ollie .wrap { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; align-items: center; }
+.page-head-ollie h1, .page-head-ollie .section-lead { grid-column: 1; }
+.head-ollie { grid-column: 2; grid-row: 1 / span 2; width: 140px; height: 140px; object-fit: contain; }
+.faq-groups { gap: 22px; }
+.faq-group { border-radius: 24px; padding: 22px 18px 18px; display: grid; gap: 10px; }
+.faq-group h2 { font-size: 1.2rem; margin: 0 6px 6px; }
+.faq-group.g1 { background: #F0E9E6; --hue: #B8A0B4; }  /* Dusk Mauve */
+.faq-group.g2 { background: #F9EFD5; --hue: #F5C842; }  /* Turmeric Glow */
+.faq-group.g3 { background: #E9EBE1; --hue: #8AAE8F; }  /* Sage Mist */
+.faq-group h2 { display: flex; align-items: center; gap: 10px; }
+.faq-group h2::before {
+  content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--hue); flex-shrink: 0;
+}
+.faq-group details { box-shadow: none; }
+@media (max-width: 560px) {
+  .head-ollie { width: 96px; height: 96px; }
+  .page-head-ollie .wrap { column-gap: 12px; }
+  .faq-group { padding: 18px 12px 12px; }
+  .faq-group details { padding: 0 18px; }
+}
