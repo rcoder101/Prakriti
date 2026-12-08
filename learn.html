@@ -88,6 +88,9 @@
   }
   .tiles a:hover { transform: translateY(-2px); color: var(--cta); }
   .tiles img { width: 92px; height: 92px; object-fit: contain; }
+  /* The three Ollies of Your nature are one wide picture, so they get
+     the tile's width rather than a square. */
+  .tiles img.trio { width: 100%; max-width: 160px; }
   .topic {
     display: grid; grid-template-columns: 132px 1fr; gap: 22px; align-items: start;
     background: #fff; border-radius: 20px; padding: 24px; margin-top: 20px;
@@ -116,6 +119,7 @@
     .tiles { gap: 10px; }
     .tiles a { font-size: 0.85rem; padding: 12px 4px 10px; }
     .tiles img { width: 72px; height: 72px; }
+    .tiles img.trio { width: 100%; height: 72px; }
     .topic { grid-template-columns: 84px 1fr; column-gap: 14px; padding: 18px; }
     .topic-art { width: 84px; height: 84px; }
   }
@@ -136,7 +140,7 @@
   <nav class="tiles" aria-label="On this page">
     <a href="#ayurveda"><img src="/art/learn_ayurveda.webp" width="220" height="220" alt="">Start here</a>
     <a href="#dinacharya"><img src="/art/learn_dinacharya.webp" width="220" height="220" alt="">Daily routine</a>
-    <a href="#doshas"><img src="/art/learn_doshas.webp" width="220" height="220" alt="">Your nature</a>
+    <a href="#doshas"><img class="trio" src="/art/learn_doshas.webp?v=2" width="600" height="316" alt="">Your nature</a>
     <a href="#agni"><img src="/art/learn_agni.webp" width="220" height="220" alt="">Digestion</a>
     <a href="#gunas"><img src="/art/learn_gunas.webp" width="220" height="220" alt="">Your mind</a>
     <a href="#seasons"><img src="/art/learn_seasons.webp" width="220" height="220" alt="">Seasons</a>
@@ -174,7 +178,7 @@
   </article>
 
   <article id="doshas" class="topic">
-    <img class="topic-art" src="/art/learn_doshas.webp" width="220" height="220" alt="Three Ollies side by side" loading="lazy">
+    <img class="topic-art trio" src="/art/learn_doshas.webp?v=2" width="600" height="316" alt="Three Ollies side by side" loading="lazy">
     <div class="topic-body">
       <h2>Your nature</h2>
       <p class="term">vata, pitta and kapha, the three doshas</p>
