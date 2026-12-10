@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=6">
+<link rel="stylesheet" href="/site.css?v=7">
 <script>
   // Old links to sections that moved or went (2026-12-08). The screenshot
   // gallery and Where Ollie starts with you were dropped with the Tour page.
@@ -104,8 +104,11 @@
     <!-- Each step with its own real screen (Design, 2026-12-08): the first
          screen for Say hello, Your mix for Ollie listens, Today for
          Feel the difference. -->
-    <div class="steps steps-shots">
-      <div class="step-col">
+    <!-- One step at a time, with arrows and dots (founder, 2026-12-09).
+         A native sideways scroller, so it still swipes with no script. -->
+    <div class="carousel" id="steps-carousel" aria-roledescription="carousel" aria-label="Three simple steps">
+    <div class="steps steps-shots" tabindex="0">
+      <div class="step-col" role="group" aria-roledescription="slide" aria-label="Step 1 of 3">
         <img class="shot" src="screens/say_hello.jpg" width="603" height="1311" loading="lazy"
              alt="The first screen in OllieWise. Ollie asks: Ready for deeper sleep, easier digestion, more vitality and a calmer mind? Below, a Begin button.">
       <div class="step">
@@ -119,7 +122,7 @@
         <p>Tell Ollie a little about yourself, and start the same day.</p>
       </div>
       </div>
-      <div class="step-col">
+      <div class="step-col" role="group" aria-roledescription="slide" aria-label="Step 2 of 3">
         <img class="shot" src="screens/your_mix.jpg" width="603" height="1311" loading="lazy"
              alt="Your mix in OllieWise: a triangle of Vata, Pitta and Kapha with a dot for where you sit, and Ollie saying: All three are in you, each in its own measure.">
       <div class="step">
@@ -132,7 +135,7 @@
         <p>Tell Ollie how you sleep, eat and feel. Ollie listens, and learns how you are built.</p>
       </div>
       </div>
-      <div class="step-col">
+      <div class="step-col" role="group" aria-roledescription="slide" aria-label="Step 3 of 3">
         <img class="shot" src="screens/today.jpg" width="603" height="1311" loading="lazy"
              alt="The Today screen in OllieWise. Ollie says winter is here, above the habit Same wake time with the answers Did it, Kind of and Not today, and a trail of footprints for Five quiet minutes.">
       <div class="step">
@@ -145,6 +148,24 @@
         <p>Ollie picks small habits for what you want to change. When one has settled, Ollie offers the next, never more than you asked for.</p>
       </div>
       </div>
+    </div>
+    <div class="carousel-nav" hidden>
+      <button type="button" class="carousel-btn" data-go="prev" aria-label="Previous step">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="carousel-dots">
+        <button type="button" class="carousel-dot" data-go="0" aria-label="Step 1"></button>
+        <button type="button" class="carousel-dot" data-go="1" aria-label="Step 2"></button>
+        <button type="button" class="carousel-dot" data-go="2" aria-label="Step 3"></button>
+      </div>
+      <button type="button" class="carousel-btn" data-go="next" aria-label="Next step">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <button type="button" class="carousel-play" aria-label="Pause the steps" hidden>
+        <svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.8l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>
+      </button>
+    </div>
     </div>
   </div>
 </section>
@@ -307,6 +328,99 @@
     if (isMorning && !reduce) scheduleWave();
 
     placeLids(slot[0]);
+  })();
+</script>
+<script>
+  // The three steps carousel: arrows, dots and the arrow keys move the
+  // native scroller; the dots follow a swipe. It also moves on its own
+  // (founder, 2026-12-10), one step every few seconds and back to the
+  // first, but only while it is on screen, and it stops for good once the
+  // person takes over (an arrow, a dot, a swipe, a key) or presses pause.
+  // It holds still while a pointer rests on it or a control has focus,
+  // and never moves for someone who asked their device for less motion.
+  (function () {
+    var root = document.getElementById('steps-carousel');
+    if (!root) return;
+    var track = root.querySelector('.steps-shots');
+    var slides = track.querySelectorAll('.step-col');
+    var dots = root.querySelectorAll('.carousel-dot');
+    var prev = root.querySelector('[data-go="prev"]');
+    var next = root.querySelector('[data-go="next"]');
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.querySelector('.carousel-nav').hidden = false;
+    function at() { return Math.round(track.scrollLeft / track.clientWidth); }
+    function go(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: i * track.clientWidth, behavior: calm ? 'auto' : 'smooth' });
+    }
+    function show() {
+      var i = at();
+      dots.forEach(function (d, k) {
+        if (k === i) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+      });
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+    }
+    var play = root.querySelector('.carousel-play');
+    var STEP_MS = 5000;
+    var playing = !calm, seen = false, held = false, timer = null;
+    function tick() {
+      timer = null;
+      if (!playing || !seen || held || document.hidden) return;
+      var i = at();
+      go(i >= slides.length - 1 ? 0 : i + 1);
+      wait();
+    }
+    function wait() {
+      if (timer) clearTimeout(timer);
+      timer = null;
+      if (playing && seen && !held && !document.hidden) timer = setTimeout(tick, STEP_MS);
+    }
+    function setPlaying(on) {
+      playing = on;
+      root.classList.toggle('is-paused', !on);
+      play.setAttribute('aria-label', on ? 'Pause the steps' : 'Play the steps');
+      wait();
+    }
+    function takeOver() { if (playing) setPlaying(false); }
+    if (!calm) {
+      play.hidden = false;
+      setPlaying(true);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          seen = es[0].isIntersecting;
+          wait();
+        }, { threshold: 0.6 }).observe(track);
+      } else { seen = true; wait(); }
+      root.addEventListener('mouseenter', function () { held = true; wait(); });
+      root.addEventListener('mouseleave', function () { held = false; wait(); });
+      root.addEventListener('focusin', function () { held = true; wait(); });
+      root.addEventListener('focusout', function (e) {
+        if (!root.contains(e.relatedTarget)) { held = false; wait(); }
+      });
+      track.addEventListener('touchstart', takeOver, { passive: true });
+      track.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) takeOver(); }, { passive: true });
+      document.addEventListener('visibilitychange', wait);
+      play.addEventListener('click', function () {
+        setPlaying(!playing);
+        if (playing) { held = false; tick(); }
+      });
+    }
+    prev.addEventListener('click', function () { takeOver(); go(at() - 1); });
+    next.addEventListener('click', function () { takeOver(); go(at() + 1); });
+    dots.forEach(function (d) { d.addEventListener('click', function () { takeOver(); go(Number(d.dataset.go)); }); });
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); takeOver(); go(at() - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); takeOver(); go(at() + 1); }
+    });
+    var queued = false;
+    track.addEventListener('scroll', function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; show(); });
+    }, { passive: true });
+    window.addEventListener('resize', function () { show(); });
+    show();
   })();
 </script>
 </body>

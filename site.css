@@ -393,13 +393,52 @@ nav { flex-wrap: wrap; gap: 6px 16px; }
 .page-head .section-lead { margin-bottom: 0; }
 .page-body { padding-top: 40px; }
 
-/* Home: three steps, each with its own app screen */
-#how .steps.steps-shots { grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: stretch; }
-.step-col .shot { max-width: 230px; margin: 0 auto 24px; }
-/* The three step cards share one height, whatever the length of their
-   text (Design, 2026-12-08). */
-.steps-shots .step-col { display: flex; flex-direction: column; }
-.steps-shots .step-col .step { flex: 1; }
+/* Home: three steps, each with its own app screen, one at a time in a
+   carousel (founder, 2026-12-09). A native sideways scroller that snaps
+   to each step; the arrows and dots under it come in with the script. */
+.carousel { max-width: 800px; margin: 0 auto; }
+#how .steps.steps-shots {
+  display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+#how .steps.steps-shots::-webkit-scrollbar { display: none; }
+#how .steps.steps-shots:focus-visible { outline: 2px solid var(--cta); outline-offset: 4px; }
+.steps-shots .step-col {
+  flex: 0 0 100%; min-width: 0; scroll-snap-align: center; scroll-snap-stop: always;
+  display: grid; grid-template-columns: 240px 1fr; gap: 48px; align-items: center;
+  padding: 4px 48px 28px;
+}
+.step-col .shot { max-width: 240px; margin: 0 auto; }
+.steps-shots .step h3 { font-size: 1.3rem; }
+.steps-shots .step p { font-size: 1.05rem; }
+.carousel-nav { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 4px; }
+.carousel-nav[hidden] { display: none; }
+.carousel-btn {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  border: 1.5px solid var(--cta); background: var(--card); color: var(--cta);
+  cursor: pointer; transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+.carousel-btn:hover:not(:disabled) { background: var(--cta); color: var(--card); }
+.carousel-btn:disabled { opacity: 0.35; cursor: default; }
+.carousel-dots { display: flex; }
+.carousel-dot {
+  width: 32px; height: 44px; border: 0; background: none; padding: 0; cursor: pointer;
+  display: grid; place-items: center;
+}
+.carousel-dot::before {
+  content: ""; width: 10px; height: 10px; border-radius: 50%;
+  background: #D9D2C7; transition: background 0.15s ease, transform 0.15s ease;
+}
+.carousel-dot[aria-current]::before { background: var(--cta); transform: scale(1.2); }
+.carousel-play {
+  width: 44px; height: 44px; margin-left: 4px; border: 0; border-radius: 50%; background: none;
+  color: var(--ink-soft); display: grid; place-items: center; cursor: pointer;
+}
+.carousel-play[hidden] { display: none; }
+.carousel-play:hover { color: var(--cta); }
+.carousel-play .i-play, .is-paused .carousel-play .i-pause { display: none; }
+.is-paused .carousel-play .i-play { display: block; }
+.carousel-play:focus-visible, .carousel-btn:focus-visible, .carousel-dot:focus-visible { outline: 2px solid var(--cta); outline-offset: 2px; border-radius: 50%; }
 .more-link { text-align: center; margin-top: 36px; }
 .more-link a, a.more-link-inline { color: var(--cta); font-weight: 600; text-decoration: none; }
 .more-link a:hover { color: var(--cta-pressed); }
@@ -408,17 +447,15 @@ nav { flex-wrap: wrap; gap: 6px 16px; }
 @media (max-width: 760px) {
   .nav-links { order: 3; flex-basis: 100%; margin: 0 -12px; justify-content: flex-start; gap: 8px; }
   .nav-links a { padding: 10px 12px; }
-  /* On a phone the three steps sit in a row you swipe sideways, each step
-     with its screen, the next one peeking in, so the badges are a few
-     scrolls down rather than five screens (Design, 2026-12-08). */
-  #how .steps.steps-shots {
-    display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
-    margin: 0 -24px; padding: 0 24px 6px; scroll-padding: 0 24px;
-    scrollbar-width: none; -webkit-overflow-scrolling: touch;
-  }
-  #how .steps.steps-shots::-webkit-scrollbar { display: none; }
-  .steps-shots .step-col { flex: 0 0 80%; scroll-snap-align: start; }
-  .step-col .shot { max-width: 180px; margin-bottom: 18px; }
+  /* On a phone each step stacks, its screen above its card, so the badges
+     stay a few scrolls down (Design, 2026-12-08). */
+  /* The row runs to the screen edges so no card shadow is cut, and the
+     three cards share one height (Design, 2026-12-08). */
+  #how .steps.steps-shots { margin: 0 -24px; }
+  .steps-shots .step-col { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 18px; align-items: stretch; padding: 4px 36px 24px; }
+  .steps-shots .step h3 { font-size: 1.15rem; }
+  .steps-shots .step p { font-size: 1rem; }
+  .step-col .shot { max-width: 190px; }
   .page-head { padding-top: 16px; }
 }
 
