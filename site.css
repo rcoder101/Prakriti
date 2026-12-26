@@ -302,7 +302,7 @@ section.alt .step { background: var(--canvas); }
   border-radius: 20px; padding: 48px 32px; text-align: center;
 }
 .waitlist-box h2 { margin-bottom: 10px; }
-.waitlist-box p { color: var(--ink-soft); margin-bottom: 26px; }
+.waitlist-box p { color: var(--ink-soft); margin-bottom: 26px; text-wrap: balance; }
 /* Store badges, as Apple and Google ship them (2027 launch). Apple first;
    the Google file carries its own clear space (41 px of 250, about a
    quarter of the badge), so its visible badge is 48 px tall, the same

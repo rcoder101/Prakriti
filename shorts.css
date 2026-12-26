@@ -1,0 +1,39 @@
+/* The Shorts on Learn and Questions: a small cover that opens the video over
+   the page. Videos come from our own site, so nothing here sets a cookie. */
+.short {
+  display: inline-flex; align-items: center; gap: 14px; min-height: 44px;
+  padding: 8px 20px 8px 8px; border-radius: 16px; background: var(--canvas);
+  color: var(--ink); text-decoration: none; line-height: 1.35;
+}
+.short:hover { background: var(--warm); }
+.short:focus-visible { outline: 2px solid var(--cta); outline-offset: 3px; }
+.short .cover { position: relative; flex: none; width: 60px; height: 60px; border-radius: 10px; overflow: hidden; background: #fff; }
+/* The cover is a tall picture; this shows the owl from the middle of it. */
+.short .cover img { position: absolute; left: -35px; top: -102px; width: 130px; max-width: none; height: auto; }
+/* Two owls side by side on this cover: show the first one whole. */
+#seasons .short .cover img { left: -11px; }
+.short .play {
+  position: absolute; right: 4px; bottom: 4px; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--cta); display: flex; align-items: center; justify-content: center;
+}
+.short .play svg { width: 12px; height: 12px; fill: #fff; margin-left: 2px; }
+.short b { display: block; font-weight: 600; font-size: 0.98rem; }
+.short small { display: block; font-size: 0.85rem; color: var(--ink-soft); font-weight: 400; }
+.topic .short { grid-column: 1 / -1; justify-self: start; margin-top: 10px; }
+.faq .short { color: var(--ink); font-weight: 400; margin-bottom: 20px; }
+
+.short-player {
+  position: fixed; inset: 0; margin: auto; padding: 0; border: 0; background: none;
+  width: min(calc(100vw - 32px), calc((100vh - 96px) * 9 / 16), 420px);
+  max-width: none; max-height: none; overflow: visible;
+}
+@supports (height: 100dvh) {
+  .short-player { width: min(calc(100vw - 32px), calc((100dvh - 96px) * 9 / 16), 420px); }
+}
+.short-player::backdrop { background: rgba(58, 46, 40, 0.72); }
+.short-player video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 20px; background: var(--canvas); }
+.short-player button {
+  display: block; margin: 0 0 10px auto; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px;
+  background: #fff; color: var(--ink); font: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+}
+.short-player button:focus-visible { outline: 3px solid var(--sage); outline-offset: 2px; }

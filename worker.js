@@ -184,6 +184,36 @@ function json(status, body) {
   });
 }
 
+// The Shorts on Learn and Questions. Safari on iPhone plays a video only when
+// the server can send it in pieces (status 206), and static assets are always
+// sent whole, so /video/<name>.mp4 reads /shorts/<name>.mp4 and cuts the piece.
+async function video(request, env, url, name) {
+  const file = await env.ASSETS.fetch(new Request(`${url.origin}/shorts/${name}.mp4`));
+  if (!file.ok) return new Response('Not found', { status: 404 });
+  const bytes = await file.arrayBuffer();
+  const size = bytes.byteLength;
+  const headers = {
+    'Content-Type': 'video/mp4',
+    'Accept-Ranges': 'bytes',
+    'Cache-Control': 'public, max-age=86400',
+  };
+  const head = request.method === 'HEAD';
+  const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('Range') || '');
+  if (!range || (!range[1] && !range[2])) {
+    headers['Content-Length'] = String(size);
+    return new Response(head ? null : bytes, { headers });
+  }
+  // "500-" is from 500 on, "-500" is the last 500 bytes.
+  const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+  const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+  if (start > end) {
+    return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+  }
+  headers['Content-Range'] = `bytes ${start}-${end}/${size}`;
+  headers['Content-Length'] = String(end - start + 1);
+  return new Response(head ? null : bytes.slice(start, end + 1), { status: 206, headers });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -291,6 +321,11 @@ export default {
     if (url.pathname === '/unsubscribe' &&
         (request.method === 'GET' || request.method === 'POST')) {
       return unsubscribe(request, env, url);
+    }
+
+    const short = /^\/video\/([a-z-]+)\.mp4$/.exec(url.pathname);
+    if (short && (request.method === 'GET' || request.method === 'HEAD')) {
+      return video(request, env, url, short[1]);
     }
 
     // Everything else: the static site.
