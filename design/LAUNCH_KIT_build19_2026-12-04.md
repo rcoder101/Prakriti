@@ -22,7 +22,7 @@ Where it appears: site hero and nav button, Play short description, first store 
 
 ## 3. Six screens, one caption each
 
-The same six screens and captions on the website gallery, the store screenshots and the Reel and Short covers, in this order.
+The same six screens and captions on the website gallery, the store screenshots and the Reel and Short covers, in this order. **Captions approved by the founder, 2026-12-07.**
 
 | # | Screen | Caption |
 |---|---|---|
@@ -33,7 +33,7 @@ The same six screens and captions on the website gallery, the store screenshots 
 | 5 | Journal | Watch your weeks take shape. |
 | 6 | Tonight at night | Soft night colors for late evenings. |
 
-⚠️ Screen 2 shows the button "Start with three habits". Decide whether it clashes with "one at a time" before it goes in the store.
+Screen 2 shows the button "Start with one habit" (retaken 2026-12-07 after the app fix in Agni#43: the button now counts the habits that actually open, so it no longer clashes with "one at a time").
 
 ## 4. Channel map
 
@@ -88,7 +88,7 @@ Please own the look of these, and tell us what to change in the words if the lay
 
 ## 7. Open items
 
-- Founders: approve the six captions and the Learn articles.
+- Founders: approve the Learn articles. (The six captions were approved 2026-12-07.)
 - Founder: verify the Learn citations (chapter level today: Caraka Sū 30, Vi 6; Aṣṭāṅga Hṛdayam Sū 1, 2, 3, 13).
 - Founders: the site's "Reviewed with Ayurvedic practitioners" line. Keep only if it is true today.
 - The Instagram handle and the YouTube channel name.
